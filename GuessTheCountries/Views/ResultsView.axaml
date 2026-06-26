@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GuessTheCountries.ViewModels"
+             xmlns:v="using:GuessTheCountries.Views"
+             xmlns:dg="using:Avalonia.Controls"
+             x:Class="GuessTheCountries.Views.ResultsView"
+             x:DataType="vm:ResultsViewModel"
+             Background="#13131F">
+
+    <Grid>
+        <!-- Results List -->
+        <DockPanel Margin="24 20"
+                   IsVisible="{Binding !ShowDetail}">
+
+            <TextBlock DockPanel.Dock="Top"
+                       Text="📊 История результатов"
+                       Foreground="White"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Margin="0 0 0 20"/>
+
+            <!-- Empty state: shown when Results list is empty -->
+            <Border DockPanel.Dock="Top"
+                    IsVisible="{Binding !Results.Count}"
+                    Background="#1E1E35"
+                    CornerRadius="12"
+                    Padding="40">
+                <TextBlock Text="Пока нет результатов. Сыграйте первую игру!"
+                           Foreground="#888AAA"
+                           FontSize="16"
+                           HorizontalAlignment="Center"/>
+            </Border>
+
+            <dg:DataGrid ItemsSource="{Binding Results}"
+                         SelectedItem="{Binding SelectedResult}"
+                         AutoGenerateColumns="False"
+                         IsReadOnly="True"
+                         GridLinesVisibility="Horizontal"
+                         Background="#1E1E35"
+                         RowBackground="#1E1E35"
+
+                         BorderBrush="#2A2A4E"
+                         BorderThickness="1"
+                         CornerRadius="12"
+                         Foreground="White"
+                         FontSize="14">
+
+                <dg:DataGrid.Columns>
+                    <dg:DataGridTextColumn Header="Дата и время"
+                                          Binding="{Binding CompletedAt, StringFormat=\{0:dd.MM.yyyy HH:mm\}}"
+                                          Width="160"/>
+                    <dg:DataGridTextColumn Header="Результат"
+                                          Binding="{Binding GuessedCount}"
+                                          Width="100"/>
+                    <dg:DataGridTextColumn Header="Всего стран"
+                                          Binding="{Binding TotalCount}"
+                                          Width="110"/>
+                    <dg:DataGridTextColumn Header="Процент"
+                                          Binding="{Binding SuccessPercent, StringFormat=\{0:F1\}%}"
+                                          Width="100"/>
+                    <dg:DataGridTextColumn Header="Время"
+                                          Width="100">
+                        <dg:DataGridTextColumn.Binding>
+                            <Binding Path="TimeSpent" StringFormat="\{0:mm\}:{0:ss}"/>
+                        </dg:DataGridTextColumn.Binding>
+                    </dg:DataGridTextColumn>
+                </dg:DataGrid.Columns>
+            </dg:DataGrid>
+
+        </DockPanel>
+
+        <!-- Detail View -->
+        <ContentControl Content="{Binding DetailViewModel}"
+                        IsVisible="{Binding ShowDetail}">
+            <ContentControl.DataTemplates>
+                <DataTemplate DataType="{x:Type vm:DetailViewModel}">
+                    <v:DetailView/>
+                </DataTemplate>
+            </ContentControl.DataTemplates>
+        </ContentControl>
+    </Grid>
+</UserControl>

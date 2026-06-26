@@ -1,0 +1,129 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GuessTheCountries.ViewModels"
+             x:Class="GuessTheCountries.Views.DetailView"
+             x:DataType="vm:DetailViewModel"
+             Background="#13131F">
+
+    <DockPanel Margin="24 20">
+
+        <!-- Header with back button -->
+        <DockPanel DockPanel.Dock="Top" Margin="0 0 0 20">
+            <Button DockPanel.Dock="Left"
+                    Content="← Назад к результатам"
+                    Classes="nav"
+                    Command="{Binding BackToResultsCommand}"
+                    Foreground="#2196F3"
+                    FontSize="14"/>
+
+            <TextBlock Text="Подробный результат"
+                       Foreground="White"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <!-- Stats row -->
+        <Grid DockPanel.Dock="Top"
+              ColumnDefinitions="1*, 1*, 1*"
+              Margin="0 0 0 20">
+
+            <Border Grid.Column="0" Background="#1E1E35" CornerRadius="10" Padding="16" Margin="0 0 8 0">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="Результат" Foreground="#888AAA" FontSize="12" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding ScoreDisplay}"
+                               Foreground="White"
+                               FontSize="28" FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#1E1E35" CornerRadius="10" Padding="16" Margin="4 0">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="Процент" Foreground="#888AAA" FontSize="12" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding PercentDisplay}"
+                               Foreground="#2196F3"
+                               FontSize="28" FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="#1E1E35" CornerRadius="10" Padding="16" Margin="8 0 0 0">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="Затрачено времени" Foreground="#888AAA" FontSize="12" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding TimeDisplay}"
+                               Foreground="#4CAF50"
+                               FontSize="28" FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               FontFamily="Consolas,Courier New,monospace"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Date -->
+        <TextBlock DockPanel.Dock="Top"
+                   Foreground="#888AAA"
+                   FontSize="13"
+                   Margin="0 0 0 20"
+                   Text="{Binding Result.CompletedAt, StringFormat='Сдано: {0:dd MMMM yyyy г. в HH:mm}'}"/>
+
+        <!-- Two columns: guessed / missed -->
+        <Grid ColumnDefinitions="1*, 16, 1*">
+
+            <!-- Guessed -->
+            <Border Grid.Column="0"
+                    Background="#1E1E35"
+                    CornerRadius="10"
+                    Padding="16">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               Text="✅ Угаданные страны"
+                               Foreground="#4CAF50"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Margin="0 0 0 12"/>
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding GuessedCountries}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}"
+                                               Foreground="#C8F0C8"
+                                               FontSize="13"
+                                               Padding="4 3"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Missed -->
+            <Border Grid.Column="2"
+                    Background="#1E1E35"
+                    CornerRadius="10"
+                    Padding="16">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               Text="❌ Неугаданные страны"
+                               Foreground="#F44336"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Margin="0 0 0 12"/>
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding MissedCountries}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}"
+                                               Foreground="#F0C8C8"
+                                               FontSize="13"
+                                               Padding="4 3"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

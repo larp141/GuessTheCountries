@@ -1,0 +1,53 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GuessTheCountries.ViewModels"
+        xmlns:v="using:GuessTheCountries.Views"
+        x:Class="GuessTheCountries.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Назови все страны"
+        Width="900" Height="680"
+        MinWidth="700" MinHeight="500"
+        Background="#13131F">
+
+    <Window.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:GameViewModel}">
+            <v:GameView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ResultsViewModel}">
+            <v:ResultsView />
+        </DataTemplate>
+    </Window.DataTemplates>
+
+    <DockPanel>
+        <!-- Top Navigation Bar -->
+        <Border DockPanel.Dock="Top"
+                Background="#1A1A2E"
+                BorderBrush="#2A2A4E"
+                BorderThickness="0 0 0 1"
+                Padding="16 0">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="🌍" FontSize="22" VerticalAlignment="Center" Margin="0 0 12 0"/>
+                <TextBlock Text="Страны мира"
+                           FontSize="17" FontWeight="Bold"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="0 0 32 0"/>
+
+                <Button Content="🎮  Тест"
+                        Classes="nav"
+                        Classes.active="{Binding IsOnGameScreen}"
+                        Command="{Binding NavigateToGameCommand}"
+                        Height="48"/>
+
+                <Button Content="📊  Результаты"
+                        Classes="nav"
+                        Classes.active="{Binding IsOnResultsScreen}"
+                        Command="{Binding NavigateToResultsCommand}"
+                        Height="48"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content Area -->
+        <ContentControl Content="{Binding CurrentView}" />
+    </DockPanel>
+</Window>

@@ -1,0 +1,165 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GuessTheCountries.ViewModels"
+             x:Class="GuessTheCountries.Views.GameView"
+             x:DataType="vm:GameViewModel"
+             Background="#13131F">
+
+    <Grid ColumnDefinitions="1*, 320" Margin="0">
+
+        <!-- Left Panel: Input + Guessed list -->
+        <DockPanel Grid.Column="0" Margin="24 20 12 20">
+
+            <!-- Status bar top -->
+            <Border DockPanel.Dock="Top"
+                    Background="#1E1E35"
+                    CornerRadius="12"
+                    Padding="20 16"
+                    Margin="0 0 0 16">
+                <Grid ColumnDefinitions="1*, Auto, 1*">
+                    <!-- Counter -->
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Left">
+                        <TextBlock Text="Угадано" Foreground="#888AAA" FontSize="12"/>
+                        <TextBlock Text="{Binding CounterDisplay}"
+                                   Foreground="White"
+                                   FontSize="28" FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <!-- Timer -->
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                        <TextBlock Text="⏱ Время" Foreground="#888AAA" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding TimerDisplay}"
+                                   Foreground="#2196F3"
+                                   FontSize="36" FontWeight="Bold"
+                                   FontFamily="Consolas,Courier New,monospace"/>
+                    </StackPanel>
+
+                    <!-- Controls -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Spacing="8">
+                        <Button Content="{Binding PauseButtonText}"
+                                Classes="primary"
+                                Command="{Binding TogglePauseCommand}"
+                                IsEnabled="{Binding IsRunning}"
+                                FontSize="13"/>
+                        <Button Content="Сдать"
+                                Classes="danger"
+                                Command="{Binding SubmitEarlyCommand}"
+                                IsEnabled="{Binding IsRunning}"
+                                FontSize="13"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Input Field -->
+            <Border DockPanel.Dock="Top"
+                    Background="#1E1E35"
+                    CornerRadius="12"
+                    Padding="16 12"
+                    Margin="0 0 0 8">
+                <StackPanel>
+                    <TextBlock Text="Введите название страны:"
+                               Foreground="#888AAA"
+                               FontSize="12"
+                               Margin="0 0 0 8"/>
+                    <TextBox x:Name="CountryInput"
+                             Text="{Binding InputText}"
+                             Watermark="Например: Франция, Бразилия..."
+                             FontSize="16"
+                             Background="#13131F"
+                             Foreground="White"
+                             BorderBrush="#3A3A5E"
+                             CornerRadius="8"
+                             Padding="12 10"
+                             IsEnabled="{Binding IsRunning}"/>
+                    <!-- Status message -->
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Foreground="#4CAF50"
+                               FontSize="13"
+                               Margin="4 6 0 0"
+                               IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Guessed countries list -->
+            <Border Background="#1E1E35"
+                    CornerRadius="12"
+                    Padding="16">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               Text="✅ Угаданные страны"
+                               Foreground="#888AAA"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Margin="0 0 0 12"/>
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding GuessedCountries}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#2A2A45"
+                                            CornerRadius="6"
+                                            Padding="10 6"
+                                            Margin="0 0 0 4">
+                                        <TextBlock Text="{Binding}"
+                                                   Foreground="#C8F0C8"
+                                                   FontSize="14"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+
+        <!-- Right Panel: hints/info -->
+        <Border Grid.Column="1"
+                Background="#1A1A2E"
+                BorderBrush="#2A2A4E"
+                BorderThickness="1 0 0 0"
+                Padding="16 20">
+            <StackPanel Spacing="16">
+                <TextBlock Text="💡 Подсказки"
+                           Foreground="White"
+                           FontSize="16"
+                           FontWeight="Bold"/>
+
+                <Border Background="#1E1E35" CornerRadius="8" Padding="12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Как вводить:" Foreground="#888AAA" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#AAAACC" FontSize="13"
+                                   Text="• Нажмите Enter после ввода" Margin="0 4 0 0"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#AAAACC" FontSize="13"
+                                   Text="• Регистр не важен"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#AAAACC" FontSize="13"
+                                   Text="• Работают русские и английские названия"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#1E1E35" CornerRadius="8" Padding="12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Примеры:" Foreground="#888AAA" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="Россия / Russia" Margin="0 4 0 0"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="Германия / Germany"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="США / USA"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="Южная Корея / South Korea"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="ОАЭ"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#1E1E35" CornerRadius="8" Padding="12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Регионы:" Foreground="#888AAA" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="🌍 Африка" Margin="0 4 0 0"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="🌏 Азия"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="🌎 Америка"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="🌍 Европа"/>
+                        <TextBlock Foreground="#AAAACC" FontSize="13" Text="🌊 Океания"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

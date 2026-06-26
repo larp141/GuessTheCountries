@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="GuessTheCountries.Android/GuessTheCountries.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="GuessTheCountries.Browser/GuessTheCountries.Browser.csproj" />
+  <Project Path="GuessTheCountries.Desktop/GuessTheCountries.Desktop.csproj" />
+  <Project Path="GuessTheCountries.iOS/GuessTheCountries.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="GuessTheCountries/GuessTheCountries.csproj" />
+</Solution>
